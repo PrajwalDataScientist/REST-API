@@ -1,0 +1,1438 @@
+```yaml
+openapi: 3.0.3
+info:
+  title: Hospital Management API
+  description: RESTful API for managing hospital data including users, diseases, and billing.
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:5000
+    description: Local development server
+paths:
+  /api/users:
+    get:
+      summary: List all users
+      operationId: getUsers
+      responses:
+        200:
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    current_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    age:
+                      type: integer
+                    number:
+                      type: string
+                    gmail:
+                      type: string
+                    gender:
+                      type: string
+                    disease:
+                      type: string
+    post:
+      summary: Create a new user
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                age:
+                  type: integer
+                number:
+                  type: string
+                gmail:
+                  type: string
+                gender:
+                  type: string
+                disease:
+                  type: string
+              required:
+                - name
+                - age
+                - number
+                - gmail
+                - gender
+                - disease
+            example:
+              name: Prajwal
+              age: 30
+              number: "1258963"
+              gmail: prajwal@gmail.com
+              gender: Male
+              disease: Heart Disease
+      responses:
+        201:
+          description: User created
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    current_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    age:
+                      type: integer
+                    number:
+                      type: string
+                    gmail:
+                      type: string
+                    gender:
+                      type: string
+                    disease:
+                      type: string
+        400:
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /api/users/{id}:
+    get:
+      summary: Get user by ID
+      operationId: getUserById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: User found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  current_date:
+                    type: string
+                    format: date-time
+                  name:
+                    type: string
+                  age:
+                    type: integer
+                  number:
+                    type: string
+                  gmail:
+                    type: string
+                  gender:
+                    type: string
+                  disease:
+                    type: string
+        404:
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+    patch:
+      summary: Update user
+      operationId: updateUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                age:
+                  type: integer
+                number:
+                  type: string
+                gmail:
+                  type: string
+                gender:
+                  type: string
+                disease:
+                  type: string
+              required:
+                - name
+                - age
+                - number
+                - gmail
+                - gender
+                - disease
+            example:
+              name: Prajwal Updated
+              age: 31
+              number: "1258964"
+              gmail: prajwal.updated@gmail.com
+              gender: Male
+              disease: Lung Infection
+      responses:
+        200:
+          description: User updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  current_date:
+                    type: string
+                    format: date-time
+                  name:
+                    type: string
+                  age:
+                    type: integer
+                  number:
+                    type: string
+                  gmail:
+                    type: string
+                  gender:
+                    type: string
+                  disease:
+                    type: string
+        404:
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+    delete:
+      summary: Delete user
+      operationId: deleteUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: User deleted
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    current_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    age:
+                      type: integer
+                    number:
+                      type: string
+                    gmail:
+                      type: string
+                    gender:
+                      type: string
+                    disease:
+                      type: string
+        404:
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /api/heart_diseases:
+    get:
+      summary: List all heart disease records
+      operationId: getHeartDiseases
+      responses:
+        200:
+          description: List of heart disease records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    test_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    age:
+                      type: integer
+                    number:
+                      type: string
+                    gmail:
+                      type: string
+                    gender:
+                      type: string
+                    result:
+                      type: string
+    post:
+      summary: Create heart disease record
+      operationId: createHeartDisease
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                name:
+                  type: string
+                age:
+                  type: integer
+                number:
+                  type: string
+                gmail:
+                  type: string
+                gender:
+                  type: string
+                result:
+                  type: string
+              required:
+                - user_id
+                - name
+                - age
+                - number
+                - gmail
+                - gender
+            example:
+              user_id: 1
+              name: Prajwal
+              age: 30
+              number: "1258963"
+              gmail: prajwal@gmail.com
+              gender: Male
+              result: Fine
+      responses:
+        201:
+          description: Record created
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    test_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    age:
+                      type: integer
+                    number:
+                      type: string
+                    gmail:
+                      type: string
+                    gender:
+                      type: string
+                    result:
+                      type: string
+        400:
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        404:
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /api/heart_diseases/{id}:
+    get:
+      summary: Get heart disease record by ID
+      operationId: getHeartDiseaseById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Record found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  user_id:
+                    type: integer
+                  test_date:
+                    type: string
+                    format: date-time
+                  name:
+                    type: string
+                  age:
+                    type: integer
+                  number:
+                    type: string
+                  gmail:
+                    type: string
+                  gender:
+                    type: string
+                  result:
+                    type: string
+        404:
+          description: Record not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+    patch:
+      summary: Update heart disease record
+      operationId: updateHeartDisease
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                name:
+                  type: string
+                age:
+                  type: integer
+                number:
+                  type: string
+                gmail:
+                  type: string
+                gender:
+                  type: string
+                result:
+                  type: string
+              required:
+                - user_id
+                - name
+                - age
+                - number
+                - gmail
+                - gender
+            example:
+              user_id: 1
+              name: Prajwal Updated
+              age: 31
+              number: "1258964"
+              gmail: prajwal.updated@gmail.com
+              gender: Male
+              result: Stable
+      responses:
+        200:
+          description: Record updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  user_id:
+                    type: integer
+                  test_date:
+                    type: string
+                    format: date-time
+                  name:
+                    type: string
+                  age:
+                    type: integer
+                  number:
+                    type: string
+                  gmail:
+                    type: string
+                  gender:
+                    type: string
+                  result:
+                    type: string
+        404:
+          description: Record or user not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+    delete:
+      summary: Delete heart disease record
+      operationId: deleteHeartDisease
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Record deleted
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    test_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    age:
+                      type: integer
+                    number:
+                      type: string
+                    gmail:
+                      type: string
+                    gender:
+                      type: string
+                    result:
+                      type: string
+        404:
+          description: Record not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /api/lung_infections:
+    get:
+      summary: List all lung infection records
+      operationId: getLungInfections
+      responses:
+        200:
+          description: List of lung infection records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    test_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    age:
+                      type: integer
+                    number:
+                      type: string
+                    gmail:
+                      type: string
+                    gender:
+                      type: string
+                    result:
+                      type: string
+    post:
+      summary: Create lung infection record
+      operationId: createLungInfection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                name:
+                  type: string
+                age:
+                  type: integer
+                number:
+                  type: string
+                gmail:
+                  type: string
+                gender:
+                  type: string
+                result:
+                  type: string
+              required:
+                - user_id
+                - name
+                - age
+                - number
+                - gmail
+                - gender
+            example:
+              user_id: 1
+              name: Prajwal
+              age: 30
+              number: "1258963"
+              gmail: prajwal@gmail.com
+              gender: Male
+              result: Recovering
+      responses:
+        201:
+          description: Record created
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    test_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    age:
+                      type: integer
+                    number:
+                      type: string
+                    gmail:
+                      type: string
+                    gender:
+                      type: string
+                    result:
+                      type: string
+        400:
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        404:
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /api/lung_infections/{id}:
+    get:
+      summary: Get lung infection record by ID
+      operationId: getLungInfectionById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Record found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  user_id:
+                    type: integer
+                  test_date:
+                    type: string
+                    format: date-time
+                  name:
+                    type: string
+                  age:
+                    type: integer
+                  number:
+                    type: string
+                  gmail:
+                    type: string
+                  gender:
+                    type: string
+                  result:
+                    type: string
+        404:
+          description: Record not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+    patch:
+      summary: Update lung infection record
+      operationId: updateLungInfection
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                name:
+                  type: string
+                age:
+                  type: integer
+                number:
+                  type: string
+                gmail:
+                  type: string
+                gender:
+                  type: string
+                result:
+                  type: string
+              required:
+                - user_id
+                - name
+                - age
+                - number
+                - gmail
+                - gender
+            example:
+              user_id: 1
+              name: Prajwal Updated
+              age: 31
+              number: "1258964"
+              gmail: prajwal.updated@gmail.com
+              gender: Male
+              result: Cleared
+      responses:
+        200:
+          description: Record updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  user_id:
+                    type: integer
+                  test_date:
+                    type: string
+                    format: date-time
+                  name:
+                    type: string
+                  age:
+                    type: integer
+                  number:
+                    type: string
+                  gmail:
+                    type: string
+                  gender:
+                    type: string
+                  result:
+                    type: string
+        404:
+          description: Record or user not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+    delete:
+      summary: Delete lung infection record
+      operationId: deleteLungInfection
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Record deleted
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    test_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    age:
+                      type: integer
+                    number:
+                      type: string
+                    gmail:
+                      type: string
+                    gender:
+                      type: string
+                    result:
+                      type: string
+        404:
+          description: Record not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /api/hypertensions:
+    get:
+      summary: List all hypertension records
+      operationId: getHypertensions
+      responses:
+        200:
+          description: List of hypertension records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    test_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    age:
+                      type: integer
+                    number:
+                      type: string
+                    gmail:
+                      type: string
+                    gender:
+                      type: string
+                    systolic:
+                      type: integer
+                    diastolic:
+                      type: integer
+    post:
+      summary: Create hypertension record
+      operationId: createHypertension
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                name:
+                  type: string
+                age:
+                  type: integer
+                number:
+                  type: string
+                gmail:
+                  type: string
+                gender:
+                  type: string
+                systolic:
+                  type: integer
+                diastolic:
+                  type: integer
+              required:
+                - user_id
+                - name
+                - age
+                - number
+                - gmail
+                - gender
+            example:
+              user_id: 1
+              name: Prajwal
+              age: 30
+              number: "1258963"
+              gmail: prajwal@gmail.com
+              gender: Male
+              systolic: 120
+              diastolic: 80
+      responses:
+        201:
+          description: Record created
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    test_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    age:
+                      type: integer
+                    number:
+                      type: string
+                    gmail:
+                      type: string
+                    gender:
+                      type: string
+                    systolic:
+                      type: integer
+                    diastolic:
+                      type: integer
+        400:
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        404:
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /api/hypertensions/{id}:
+    get:
+      summary: Get hypertension record by ID
+      operationId: getHypertensionById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Record found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  user_id:
+                    type: integer
+                  test_date:
+                    type: string
+                    format: date-time
+                  name:
+                    type: string
+                  age:
+                    type: integer
+                  number:
+                    type: string
+                  gmail:
+                    type: string
+                  gender:
+                    type: string
+                  systolic:
+                    type: integer
+                  diastolic:
+                    type: integer
+        404:
+          description: Record not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+    patch:
+      summary: Update hypertension record
+      operationId: updateHypertension
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                name:
+                  type: string
+                age:
+                  type: integer
+                number:
+                  type: string
+                gmail:
+                  type: string
+                gender:
+                  type: string
+                systolic:
+                  type: integer
+                diastolic:
+                  type: integer
+              required:
+                - user_id
+                - name
+                - age
+                - number
+                - gmail
+                - gender
+            example:
+              user_id: 1
+              name: Prajwal Updated
+              age: 31
+              number: "1258964"
+              gmail: prajwal.updated@gmail.com
+              gender: Male
+              systolic: 125
+              diastolic: 85
+      responses:
+        200:
+          description: Record updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  user_id:
+                    type: integer
+                  test_date:
+                    type: string
+                    format: date-time
+                  name:
+                    type: string
+                  age:
+                    type: integer
+                  number:
+                    type: string
+                  gmail:
+                    type: string
+                  gender:
+                    type: string
+                  systolic:
+                    type: integer
+                  diastolic:
+                    type: integer
+        404:
+          description: Record or user not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+    delete:
+      summary: Delete hypertension record
+      operationId: deleteHypertension
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Record deleted
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    test_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    age:
+                      type: integer
+                    number:
+                      type: string
+                    gmail:
+                      type: string
+                    gender:
+                      type: string
+                    systolic:
+                      type: integer
+                    diastolic:
+                      type: integer
+        404:
+          description: Record not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /api/billings:
+    get:
+      summary: List all billing records
+      operationId: getBillings
+      responses:
+        200:
+          description: List of billing records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    joined_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    disease:
+                      type: string
+                    discharge_date:
+                      type: string
+                      format: date-time
+                    amount:
+                      type: number
+    post:
+      summary: Create billing record
+      operationId: createBilling
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                name:
+                  type: string
+                disease:
+                  type: string
+                discharge_date:
+                  type: string
+                  format: date-time
+                amount:
+                  type: number
+              required:
+                - user_id
+                - name
+                - disease
+                - amount
+            example:
+              user_id: 1
+              name: Prajwal
+              disease: Heart Disease
+              discharge_date: "2025-09-24T12:00:00"
+              amount: 1000.0
+      responses:
+        201:
+          description: Record created
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    joined_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    disease:
+                      type: string
+                    discharge_date:
+                      type: string
+                      format: date-time
+                    amount:
+                      type: number
+        400:
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        404:
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /api/billings/{id}:
+    get:
+      summary: Get billing record by ID
+      operationId: getBillingById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Record found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  user_id:
+                    type: integer
+                  joined_date:
+                    type: string
+                    format: date-time
+                  name:
+                    type: string
+                  disease:
+                    type: string
+                  discharge_date:
+                    type: string
+                    format: date-time
+                  amount:
+                    type: number
+        404:
+          description: Record not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+    patch:
+      summary: Update billing record
+      operationId: updateBilling
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                name:
+                  type: string
+                disease:
+                  type: string
+                discharge_date:
+                  type: string
+                  format: date-time
+                amount:
+                  type: number
+              required:
+                - user_id
+                - name
+                - disease
+                - amount
+            example:
+              user_id: 1
+              name: Prajwal Updated
+              disease: Lung Infection
+              discharge_date: "2025-09-25T12:00:00"
+              amount: 1500.0
+      responses:
+        200:
+          description: Record updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  user_id:
+                    type: integer
+                  joined_date:
+                    type: string
+                    format: date-time
+                  name:
+                    type: string
+                  disease:
+                    type: string
+                  discharge_date:
+                    type: string
+                    format: date-time
+                  amount:
+                    type: number
+        404:
+          description: Record or user not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+    delete:
+      summary: Delete billing record
+      operationId: deleteBilling
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Record deleted
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    joined_date:
+                      type: string
+                      format: date-time
+                    name:
+                      type: string
+                    disease:
+                      type: string
+                    discharge_date:
+                      type: string
+                      format: date-time
+                    amount:
+                      type: number
+        404:
+          description: Record not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+```
