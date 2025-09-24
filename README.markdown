@@ -125,7 +125,7 @@ Hospital-Management-API/
 5. Open a Pull Request.
 
 ## License
-MIT License. See [LICENSE](LICENSE) file.
+Free to use...!
 
 ## Contact
 - **Author**: Prajwal 
