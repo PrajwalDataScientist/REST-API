@@ -128,6 +128,5 @@ Hospital-Management-API/
 MIT License. See [LICENSE](LICENSE) file.
 
 ## Contact
-- **Author**: Prajwal (replace with your name)
-- **Email**: prajwal@gmail.com (replace with your email)
-- **GitHub**: [yourusername](https://github.com/yourusername)
+- **Author**: Prajwal 
+- **Email**: prajwalint1027@gmail.com
